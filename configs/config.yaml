@@ -1,0 +1,49 @@
+# Central configuration. Paths are relative to project root.
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  annotations: data/annotations
+  models: models
+  reports: reports
+
+models:
+  qg_base: google/flan-t5-base
+  qg_debug: google/flan-t5-small
+  bloom_base: distilbert-base-uncased
+  sbert: sentence-transformers/all-MiniLM-L6-v2
+  # Pretrained supporting models (NOT fine-tuned by us). Verify names on the Hub before use.
+  nli: cross-encoder/nli-deberta-v3-base
+  qa: deepset/roberta-base-squad2
+  # Where our fine-tuned checkpoints are expected after training
+  qg_finetuned: models/qg_flan_t5
+  dg_finetuned: models/dg_flan_t5
+  bloom_finetuned: models/bloom_distilbert
+
+bloom_levels: [remember, understand, apply]
+
+generation:
+  max_input_len: 512
+  max_question_len: 64
+  num_beams: 4
+  max_regen_attempts: 3
+
+quality_gate:
+  min_answerability_f1: 0.5     # round-trip QA token-F1 vs target answer
+  min_bloom_confidence: 0.40    # below this we flag "uncertain" instead of rejecting
+  min_question_words: 4
+  max_question_words: 40
+
+distractors:
+  num_candidates: 10
+  num_final: 3
+  max_sbert_sim_to_answer: 0.90   # reject near-duplicates of the correct answer
+  min_sbert_sim_to_question: 0.15
+  max_nli_entail_prob: 0.50       # reject distractors the evidence seems to entail
+
+scoring:
+  concept_covered_threshold: 0.55   # SBERT alignment needed to count a concept as covered
+  contradiction_threshold: 0.60     # NLI contradiction prob that triggers a penalty
+  contradiction_penalty: 0.15       # fraction of max marks per contradicted claim
+  max_marks: 5
+
+seed: 42

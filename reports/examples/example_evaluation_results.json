@@ -1,0 +1,80 @@
+{
+  "components_used": [
+    "Concept extraction: rule-based baseline (rule-based extractor)",
+    "Question generator: rule-based baseline (template questions; no fine-tuned model found)",
+    "Distractor generator: rule-based baseline (concept pool from the same document; no fine-tuned model found)",
+    "Bloom classifier: rule-based baseline (no fine-tuned checkpoint found; heuristic cue score, not a probability)",
+    "Semantic similarity: rule-based baseline (bag-of-words cosine fallback (Sentence-BERT not loaded))",
+    "NLI: rule-based baseline (lexical-overlap proxy (DeBERTa NLI not loaded))",
+    "Answerability check: rule-based baseline (lexical proxy (extractive QA model not loaded))"
+  ],
+  "subjective_examples": [
+    {
+      "label": "strong",
+      "question": "Explain, in your own words, what the passage says about Water.",
+      "student_answer": "Water is a polar molecule, which means that one end of the molecule carries a slight positive charge and the other end carries a slight negative charge.",
+      "marks": 5.0,
+      "max": 5.0,
+      "covered": [
+        "Water",
+        "molecule",
+        "positive",
+        "negative"
+      ],
+      "partial": [],
+      "missing": [],
+      "incorrect_claims": [],
+      "feedback": "Your answer is mostly correct. You correctly covered \"Water\", \"molecule\", \"positive\" and \"negative\". You received 5 out of 5 marks."
+    },
+    {
+      "label": "partial",
+      "question": "Explain, in your own words, what the passage says about Water.",
+      "student_answer": "Water is a polar molecule, which.",
+      "marks": 3.0,
+      "max": 5.0,
+      "covered": [
+        "Water",
+        "molecule"
+      ],
+      "partial": [],
+      "missing": [
+        "positive",
+        "negative"
+      ],
+      "incorrect_claims": [],
+      "feedback": "Your answer is partially correct. You correctly covered \"Water\" and \"molecule\". You missed \"positive\" and \"negative\". You received 3 out of 5 marks."
+    },
+    {
+      "label": "off_topic",
+      "question": "Explain, in your own words, what the passage says about Water.",
+      "student_answer": "The stock market closed higher on Tuesday after strong earnings reports.",
+      "marks": 0.0,
+      "max": 5.0,
+      "covered": [],
+      "partial": [],
+      "missing": [
+        "Water",
+        "molecule",
+        "positive",
+        "negative"
+      ],
+      "incorrect_claims": [],
+      "feedback": "Your answer does not seem to address the question. You received 0 out of 5 marks. Re-read the passage and try again."
+    }
+  ],
+  "mcq_examples": [
+    {
+      "selected": "insects",
+      "correct": true,
+      "score": 1.0,
+      "feedback": "Correct! The passage says: \"This is why some insects can walk on the surface of a pond.\" Therefore the correct answer is \"insects\"."
+    },
+    {
+      "selected": "temperature",
+      "correct": false,
+      "score": 0.0,
+      "feedback": "Incorrect. You chose \"temperature\", but the correct answer is \"insects\". The passage says: \"This is why some insects can walk on the surface of a pond.\" Therefore the correct answer is \"insects\"."
+    }
+  ],
+  "note": "Illustrative runs of the implemented scorer. NOT a validation of scoring accuracy."
+}

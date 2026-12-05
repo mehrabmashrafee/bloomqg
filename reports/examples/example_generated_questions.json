@@ -1,0 +1,220 @@
+{
+  "components_used": [
+    "Concept extraction: rule-based baseline (rule-based extractor)",
+    "Question generator: rule-based baseline (template questions; no fine-tuned model found)",
+    "Distractor generator: rule-based baseline (concept pool from the same document; no fine-tuned model found)",
+    "Bloom classifier: rule-based baseline (no fine-tuned checkpoint found; heuristic cue score, not a probability)",
+    "Semantic similarity: rule-based baseline (bag-of-words cosine fallback (Sentence-BERT not loaded))",
+    "NLI: rule-based baseline (lexical-overlap proxy (DeBERTa NLI not loaded))",
+    "Answerability check: rule-based baseline (lexical proxy (extractive QA model not loaded))"
+  ],
+  "results": {
+    "mcq_remember": {
+      "items": [
+        {
+          "qtype": "mcq",
+          "question": "Fill in the blank: This is why some _____ can walk on the surface of a pond.",
+          "answer": "insects",
+          "evidence": "This is why some insects can walk on the surface of a pond.",
+          "requested_bloom": "remember",
+          "predicted_bloom": "understand",
+          "bloom_confidence": 0.7,
+          "bloom_match": false,
+          "answerability": 1.0,
+          "options": [
+            "temperature",
+            "molecules",
+            "properties",
+            "insects"
+          ],
+          "correct_idx": 3,
+          "explanation": "The passage says: \"This is why some insects can walk on the surface of a pond.\" Therefore the correct answer is \"insects\".",
+          "key_concepts": [],
+          "attempts": 1,
+          "flags": [
+            "bloom_mismatch_after_retries",
+            "bloom_check_circular"
+          ],
+          "generator": "Question generator: rule-based baseline (template questions; no fine-tuned model found)"
+        }
+      ],
+      "rejected": {
+        "too_few_valid_distractors": 9
+      },
+      "warnings": [
+        "Bloom check is NOT independent: template generator + keyword classifier. Train the Bloom classifier and QG model for a meaningful check.",
+        "Only 1 of 3 questions passed the quality gate."
+      ]
+    },
+    "subjective_understand": {
+      "items": [
+        {
+          "qtype": "subjective",
+          "question": "Explain, in your own words, what the passage says about Water.",
+          "answer": "Water",
+          "evidence": "Water is a polar molecule, which means that one end of the molecule carries a slight positive charge and the other end carries a slight negative charge.",
+          "requested_bloom": "understand",
+          "predicted_bloom": "understand",
+          "bloom_confidence": 0.9,
+          "bloom_match": true,
+          "answerability": 1.0,
+          "options": [],
+          "correct_idx": null,
+          "explanation": "Ideal answer (from the passage): Water is a polar molecule, which means that one end of the molecule carries a slight positive charge and the other end carries a slight negative charge.",
+          "key_concepts": [
+            "Water",
+            "molecule",
+            "positive",
+            "negative"
+          ],
+          "attempts": 1,
+          "flags": [
+            "bloom_check_circular"
+          ],
+          "generator": "Question generator: rule-based baseline (template questions; no fine-tuned model found)"
+        },
+        {
+          "qtype": "subjective",
+          "question": "Explain, in your own words, what the passage says about Hydrogen bonds.",
+          "answer": "Hydrogen bonds",
+          "evidence": "Hydrogen bonds are weak attractions between the hydrogen atom of one molecule and the oxygen atom of another.",
+          "requested_bloom": "understand",
+          "predicted_bloom": "understand",
+          "bloom_confidence": 0.9,
+          "bloom_match": true,
+          "answerability": 1.0,
+          "options": [],
+          "correct_idx": null,
+          "explanation": "Ideal answer (from the passage): Hydrogen bonds are weak attractions between the hydrogen atom of one molecule and the oxygen atom of another.",
+          "key_concepts": [
+            "Hydrogen bonds",
+            "attractions",
+            "molecule",
+            "another"
+          ],
+          "attempts": 1,
+          "flags": [
+            "bloom_check_circular"
+          ],
+          "generator": "Question generator: rule-based baseline (template questions; no fine-tuned model found)"
+        },
+        {
+          "qtype": "subjective",
+          "question": "Explain, in your own words, what the passage says about Cohesion.",
+          "answer": "Cohesion",
+          "evidence": "Cohesion is the attraction between water molecules, and it causes high surface tension.",
+          "requested_bloom": "understand",
+          "predicted_bloom": "understand",
+          "bloom_confidence": 0.9,
+          "bloom_match": true,
+          "answerability": 1.0,
+          "options": [],
+          "correct_idx": null,
+          "explanation": "Ideal answer (from the passage): Cohesion is the attraction between water molecules, and it causes high surface tension.",
+          "key_concepts": [
+            "Cohesion",
+            "attraction",
+            "molecules",
+            "surface"
+          ],
+          "attempts": 1,
+          "flags": [
+            "bloom_check_circular"
+          ],
+          "generator": "Question generator: rule-based baseline (template questions; no fine-tuned model found)"
+        }
+      ],
+      "rejected": {},
+      "warnings": [
+        "Bloom check is NOT independent: template generator + keyword classifier. Train the Bloom classifier and QG model for a meaningful check."
+      ]
+    },
+    "subjective_apply": {
+      "items": [
+        {
+          "qtype": "subjective",
+          "question": "Give an example of how Water could be used in practice, and explain your reasoning using the passage.",
+          "answer": "Water",
+          "evidence": "Water is a polar molecule, which means that one end of the molecule carries a slight positive charge and the other end carries a slight negative charge.",
+          "requested_bloom": "apply",
+          "predicted_bloom": "understand",
+          "bloom_confidence": 0.9,
+          "bloom_match": false,
+          "answerability": 1.0,
+          "options": [],
+          "correct_idx": null,
+          "explanation": "Ideal answer (from the passage): Water is a polar molecule, which means that one end of the molecule carries a slight positive charge and the other end carries a slight negative charge.",
+          "key_concepts": [
+            "Water",
+            "molecule",
+            "positive",
+            "negative"
+          ],
+          "attempts": 2,
+          "flags": [
+            "bloom_mismatch_after_retries",
+            "bloom_check_circular"
+          ],
+          "generator": "Question generator: rule-based baseline (template questions; no fine-tuned model found)"
+        },
+        {
+          "qtype": "subjective",
+          "question": "Suppose you meet a new situation where Hydrogen bonds matters. Describe how the idea in the passage (\"Hydrogen bonds are weak attractions between the hydrogen atom of one molecule and the oxygen atom of another.\") would apply.",
+          "answer": "Hydrogen bonds",
+          "evidence": "Hydrogen bonds are weak attractions between the hydrogen atom of one molecule and the oxygen atom of another.",
+          "requested_bloom": "apply",
+          "predicted_bloom": "apply",
+          "bloom_confidence": 0.9,
+          "bloom_match": true,
+          "answerability": 1.0,
+          "options": [],
+          "correct_idx": null,
+          "explanation": "Ideal answer (from the passage): Hydrogen bonds are weak attractions between the hydrogen atom of one molecule and the oxygen atom of another.",
+          "key_concepts": [
+            "Hydrogen bonds",
+            "attractions",
+            "molecule",
+            "another"
+          ],
+          "attempts": 1,
+          "flags": [
+            "bloom_check_circular"
+          ],
+          "generator": "Question generator: rule-based baseline (template questions; no fine-tuned model found)"
+        },
+        {
+          "qtype": "subjective",
+          "question": "Suppose you meet a new situation where Cohesion matters. Describe how the idea in the passage (\"Cohesion is the attraction between water molecules, and it causes high surface tension.\") would apply.",
+          "answer": "Cohesion",
+          "evidence": "Cohesion is the attraction between water molecules, and it causes high surface tension.",
+          "requested_bloom": "apply",
+          "predicted_bloom": "apply",
+          "bloom_confidence": 0.9,
+          "bloom_match": true,
+          "answerability": 1.0,
+          "options": [],
+          "correct_idx": null,
+          "explanation": "Ideal answer (from the passage): Cohesion is the attraction between water molecules, and it causes high surface tension.",
+          "key_concepts": [
+            "Cohesion",
+            "attraction",
+            "molecules",
+            "surface"
+          ],
+          "attempts": 1,
+          "flags": [
+            "bloom_check_circular"
+          ],
+          "generator": "Question generator: rule-based baseline (template questions; no fine-tuned model found)"
+        }
+      ],
+      "rejected": {
+        "bad_length": 2
+      },
+      "warnings": [
+        "Bloom check is NOT independent: template generator + keyword classifier. Train the Bloom classifier and QG model for a meaningful check.",
+        "Apply-level questions here are simple scenario templates/zero-shot output, not learned application questions."
+      ]
+    }
+  }
+}
