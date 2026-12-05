@@ -1,0 +1,27 @@
+# Core app (CPU is fine for inference with small models)
+torch>=2.1
+transformers>=4.40
+datasets>=2.18
+sentence-transformers>=2.7
+accelerate>=0.30
+streamlit>=1.30
+pyyaml
+numpy
+pandas
+scikit-learn
+scipy
+sentencepiece
+protobuf
+# Document processing
+pymupdf
+pdfplumber
+spacy>=3.7
+keybert
+# Evaluation
+evaluate
+rouge-score
+sacrebleu
+bert-score
+matplotlib
+# Testing
+pytest
